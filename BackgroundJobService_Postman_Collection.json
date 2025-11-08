@@ -1,0 +1,1186 @@
+{
+	"info": {
+		"_postman_id": "background-job-service-collection",
+		"name": "Background Job Service API Collection",
+		"description": "Complete API collection for Background Job Service testing with authentication, CRUD operations, and monitoring",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "background-job-service"
+	},
+	"item": [
+		{
+			"name": "01. Health Check",
+			"item": [
+				{
+					"name": "System Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "02. Authentication",
+			"item": [
+				{
+					"name": "Login Admin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.token) {",
+									"        pm.environment.set('admin_token', response.data.token);",
+									"        pm.environment.set('admin_user_id', response.data.user.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin1\",\n    \"password\": \"nghia123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.token) {",
+									"        pm.environment.set('user_token', response.data.token);",
+									"        pm.environment.set('user_user_id', response.data.user.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"user1\",\n    \"password\": \"nghia123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Viewer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.token) {",
+									"        pm.environment.set('viewer_token', response.data.token);",
+									"        pm.environment.set('viewer_user_id', response.data.user.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"viewer1\",\n    \"password\": \"nghia123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Profile (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/profile",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "profile"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register New User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"testuser\",\n    \"email\": \"testuser@example.com\",\n    \"password\": \"nghia123\",\n    \"full_name\": \"Test User\",\n    \"role_id\": \"550e8400-e29b-41d4-a716-446655440002\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "register"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "03. Job Management",
+			"item": [
+				{
+					"name": "Create HTTP Job (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.id) {",
+									"        pm.environment.set('test_job_id', response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"API Health Check Job\",\n    \"description\": \"Check external API health status every 5 minutes\",\n    \"job_type\": \"HTTP\",\n    \"schedule\": \"*/5 * * * *\",\n    \"endpoint\": \"https://httpbin.org/get\",\n    \"method\": \"GET\",\n    \"headers\": {\n        \"User-Agent\": \"BackgroundJobService/1.0\",\n        \"Accept\": \"application/json\"\n    },\n    \"input_data\": {\n        \"source\": \"background-job-service\",\n        \"check_type\": \"health\"\n    },\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create POST Job (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.id) {",
+									"        pm.environment.set('test_post_job_id', response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Data Sync Job\",\n    \"description\": \"Sync data with external service every 2 hours\",\n    \"job_type\": \"HTTP\",\n    \"schedule\": \"0 */2 * * *\",\n    \"endpoint\": \"https://httpbin.org/post\",\n    \"method\": \"POST\",\n    \"headers\": {\n        \"Content-Type\": \"application/json\",\n        \"Authorization\": \"Bearer sync-token\"\n    },\n    \"input_data\": {\n        \"sync_type\": \"incremental\",\n        \"batch_size\": 100,\n        \"format\": \"json\"\n    },\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Database Job (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.id) {",
+									"        pm.environment.set('test_db_job_id', response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Cleanup Old Logs\",\n    \"description\": \"Clean up audit logs older than 90 days\",\n    \"job_type\": \"DATABASE\",\n    \"schedule\": \"0 2 * * *\",\n    \"endpoint\": \"DELETE FROM audit_logs WHERE created_at < NOW() - INTERVAL '90 days'\",\n    \"input_data\": {\n        \"retention_days\": 90,\n        \"table\": \"audit_logs\"\n    },\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Job (User)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.id) {",
+									"        pm.environment.set('user_job_id', response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"User Report Job\",\n    \"description\": \"Generate weekly user activity report\",\n    \"job_type\": \"HTTP\",\n    \"schedule\": \"0 8 * * 1\",\n    \"endpoint\": \"https://httpbin.org/post\",\n    \"method\": \"POST\",\n    \"headers\": {\n        \"Content-Type\": \"application/json\"\n    },\n    \"input_data\": {\n        \"report_type\": \"user_activity\",\n        \"period\": \"weekly\",\n        \"format\": \"pdf\"\n    },\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Jobs (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Jobs (User)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Specific Job (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{test_job_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{test_job_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Job (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated API Health Check Job\",\n    \"description\": \"Updated description - Check external API health status every 10 minutes\",\n    \"schedule\": \"*/10 * * * *\",\n    \"input_data\": {\n        \"source\": \"background-job-service-updated\",\n        \"check_type\": \"health\",\n        \"timeout\": 30\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{test_job_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{test_job_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Try Update Job (User - Should Fail)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Unauthorized Update Attempt\",\n    \"description\": \"This should fail\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{test_job_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{test_job_id}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04. Job Execution",
+			"item": [
+				{
+					"name": "Execute Job Manually (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.id) {",
+									"        pm.environment.set('test_execution_id', response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{test_job_id}}/execute",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{test_job_id}}", "execute"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Execute POST Job (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{test_post_job_id}}/execute",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{test_post_job_id}}", "execute"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Execute User Job (User)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{user_job_id}}/execute",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{user_job_id}}", "execute"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Job Executions (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{test_job_id}}/executions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{test_job_id}}", "executions"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Job Executions (User)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{user_job_id}}/executions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{user_job_id}}", "executions"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "05. User Management",
+			"item": [
+				{
+					"name": "List All Users (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New User (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.id) {",
+									"        pm.environment.set('new_user_id', response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"newuser\",\n    \"email\": \"newuser@example.com\",\n    \"password\": \"nghia123\",\n    \"full_name\": \"New User\",\n    \"role_id\": \"550e8400-e29b-41d4-a716-446655440002\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Specific User (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/users/{{new_user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "users", "{{new_user_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"full_name\": \"Updated New User\",\n    \"email\": \"updated.newuser@example.com\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/users/{{new_user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "users", "{{new_user_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Try List Users (User - Should Fail)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "users"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "06. Role Management",
+			"item": [
+				{
+					"name": "List All Roles (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/roles",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "roles"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Role (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.id) {",
+									"        pm.environment.set('new_role_id', response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"manager\",\n    \"description\": \"Manager role with limited admin permissions\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/roles",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "roles"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Specific Role (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/roles/{{new_role_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "roles", "{{new_role_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Role (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"description\": \"Updated Manager role with enhanced permissions\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/roles/{{new_role_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "roles", "{{new_role_id}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "07. Monitoring & Statistics",
+			"item": [
+				{
+					"name": "System Health Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/monitoring/health",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "monitoring", "health"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Job Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/monitoring/stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "monitoring", "stats"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Running Jobs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/monitoring/running-jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "monitoring", "running-jobs"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "08. Audit Logs",
+			"item": [
+				{
+					"name": "Get Audit Logs (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/audit/logs?page=1&page_size=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "audit", "logs"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "page_size",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Audit Statistics (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/audit/statistics",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "audit", "statistics"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cleanup Old Audit Logs (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"retention_days\": 30\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/audit/cleanup",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "audit", "cleanup"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "09. Job Scheduling Tests",
+			"item": [
+				{
+					"name": "Create Frequent Schedule Job",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.id) {",
+									"        pm.environment.set('scheduled_job_id', response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Frequent Test Job\",\n    \"description\": \"Job that runs every minute for testing scheduler\",\n    \"job_type\": \"HTTP\",\n    \"schedule\": \"*/1 * * * *\",\n    \"endpoint\": \"https://httpbin.org/get\",\n    \"method\": \"GET\",\n    \"headers\": {\n        \"User-Agent\": \"SchedulerTest/1.0\"\n    },\n    \"input_data\": {\n        \"test\": \"scheduler\",\n        \"timestamp\": \"{{$timestamp}}\"\n    },\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check Scheduled Job Executions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{scheduled_job_id}}/executions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{scheduled_job_id}}", "executions"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "10. Error & Edge Cases",
+			"item": [
+				{
+					"name": "Try Access Without Token",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Try Invalid Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"invalid\",\n    \"password\": \"wrong\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Try Create Invalid Job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"\",\n    \"job_type\": \"INVALID\",\n    \"schedule\": \"invalid-cron\",\n    \"endpoint\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Try Execute Non-Existent Job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/00000000-0000-0000-0000-000000000000/execute",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "00000000-0000-0000-0000-000000000000", "execute"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "11. Cleanup Tests",
+			"item": [
+				{
+					"name": "Delete Test Job (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{test_job_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{test_job_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User Job (User)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/jobs/{{user_job_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "jobs", "{{user_job_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Test User (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/users/{{new_user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "users", "{{new_user_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Test Role (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/roles/{{new_role_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "roles", "{{new_role_id}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
